@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -16,11 +16,7 @@ def home():
     with open(test_file_path, "w") as f:
         f.write("Storage works!")
 
-    return f"""
-    <h1>Azure App Pipeline</h1>
-    <p><b>SEARCH_THREADS:</b> {search_threads}</p>
-    <p><b>Storage Path:</b> {data_dir} (Verified Writable!)</p>
-    """
+    return render_template("index.html", search_threads=search_threads, data_dir=data_dir)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure App Pipeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      padding: clamp(24px, 4vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+      background: #0067c0;
+      color: #fff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 600;
+    }
+    a { color: inherit; margin-left: auto; }
+    h1 { font-size: clamp(52px, 10.6vw, 170px); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+    .project { font-size: clamp(20px, 2.3vw, 30px); }
+    .deployed { font-size: clamp(22px, 3.4vw, 46px); margin-top: .8em; }
+    footer { display: flex; flex-wrap: wrap; gap: 10px 48px; font-size: clamp(17px, 2vw, 24px); }
+    @media (max-width: 700px) {
+      footer { flex-direction: column; }
+      a { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <p class="project">Azure App Pipeline</p>
+  <main>
+    <h1>Hello from Azure</h1>
+    <p class="deployed">Deployed by GitHub Actions</p>
+  </main>
+  <footer>
+    <p>SEARCH_THREADS: {{ search_threads }}</p>
+    <p>{{ data_dir }} is writable</p>
+    <a href="https://github.com/pbobbitt">github.com/pbobbitt</a>
+  </footer>
+</body>
+</html>
