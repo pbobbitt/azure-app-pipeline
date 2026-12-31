@@ -8,6 +8,11 @@ on:
   push:
     branches:
       - 'main'
+    # Page-only changes don't touch the app, so they don't deploy
+    paths-ignore:
+      - 'README.md'
+      - 'assets/**'
+      - 'screenshots/**'
   workflow_dispatch:
 
 jobs:

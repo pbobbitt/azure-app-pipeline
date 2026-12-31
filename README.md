@@ -4,7 +4,7 @@
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
-<p align="center"><img src="assets/by-hand-vs-terraform.png" width="100%" alt="One small change, two ways to make it. The change is moving to another Azure region because the first one was full. By hand, you start over in the portal with no preview, can miss settings, and later nobody knows why it was done. In Terraform, the location changes from westus2 to westus3, the plan shows what will be added before it is built, the setup stays the same, and the commit message records the reason. That makes it repeatable, reviewable, consistent and traceable."></p>
+<p align="center"><img src="assets/end-to-end.gif" width="100%" alt="Screen recording of the whole process. It opens on the finished site, then goes back to an Azure account with only the bootstrap layer. A Terraform command adds seven resources, the infra group appears with the server plan and web app inside, GitHub Actions builds and deploys the app, and the site is live."><br><i>The waiting is cut out. Building took about 3 minutes, and deploying took just under 3.</i></p>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/terraform.png" height="20" alt="Terraform">
@@ -14,6 +14,8 @@
 </p>
 
 ## What this solves for a business
+
+<p align="center"><img src="assets/by-hand-vs-terraform.png" width="100%" alt="One small change, two ways to make it. The change is moving to another Azure region because the first one was full. By hand, you start over in the portal with no preview, can miss settings, and later nobody knows why it was done. In Terraform, the location changes from westus2 to westus3, the plan shows what will be added before it is built, the setup stays the same, and the commit message records the reason. That makes it repeatable, reviewable, consistent and traceable."></p>
 
 **Updates go out the same way every time.** A developer merges to `main`, and GitHub builds the app and deploys it to Azure. Nobody has to copy files to a server or remember which step comes next, so a small fix doesn't have to wait until the right person is free. Every release is also tied to a change in GitHub. If something breaks after an update, the team can see what changed, when, and who merged it.
 
@@ -26,6 +28,8 @@
 ## How it works
 
 <p align="center"><img src="assets/pipeline.png" width="100%" alt="Pipeline diagram. A merge to main starts GitHub Actions, which builds the app. Actions reads three Azure IDs from GitHub Secrets and signs in to Azure with OIDC, without a password, using an identity that trusts one repo and branch. It then deploys the new code to a Python web app on App Service. The identity can only deploy to that web app. The identity and the storage for infra's Terraform state are in the bootstrap layer, which stays for the life of the project. The web app and the server it runs on are in the infra layer, which is stateless and safe to tear down. Terraform builds both layers. It is run by a developer, and its remote state lets many devs edit it."></p>
+
+<p align="center"><img src="assets/push-to-live.gif" width="100%" alt="Screen recording of a git push updating the site. The old white page is showing, git push runs in the terminal, GitHub Actions builds and deploys the app in 1 minute 8 seconds, and a refresh shows the new blue page."><br><i>Once the app is up, a push to <code>main</code> is all it takes to update it.</i></p>
 
 **Bootstrap** is the part that stays for the life of the project. It holds the storage for Terraform's state and the identity GitHub uses to sign in to Azure. Both are needed for as long as the project exists, and they cost very little to keep.
 
