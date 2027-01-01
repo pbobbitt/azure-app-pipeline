@@ -38,8 +38,6 @@ resource "azurerm_resource_group" "main" {
   tags     = var.tags
 }
 
-
-# Check if this need to be made into auto-scaling group or not. 
 resource "azurerm_service_plan" "main" {
   name                = "asp-${var.app_name}"
   resource_group_name = azurerm_resource_group.main.name
@@ -79,6 +77,7 @@ resource "azurerm_linux_web_app" "main" {
     auth_enabled           = true
     unauthenticated_action = "RedirectToLoginPage"
     default_provider       = "azureactivedirectory"
+    excluded_paths         = ["/health"] # Lets the pipeline check the app without signing in
 
     active_directory_v2 {
       client_id                  = azuread_application.webapp_auth.client_id
