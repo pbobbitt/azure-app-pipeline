@@ -29,6 +29,7 @@
 
 <p align="center"><img src="assets/pipeline.png" width="100%" alt="Pipeline diagram. A merge to main starts GitHub Actions, which builds the app. Actions reads three Azure IDs from GitHub Secrets and signs in to Azure with OIDC, without a password, using an identity that trusts one repo and branch. It then deploys the new code to a Python web app on App Service. The identity can only deploy to that web app. The identity and the storage for infra's Terraform state are in the bootstrap layer, which stays for the life of the project. The web app and the server it runs on are in the infra layer, which is stateless and safe to tear down. Terraform builds both layers. It is run by a developer, and its remote state lets many devs edit it."></p>
 
+Updating a live page
 <p align="center"><img src="assets/push-to-live.gif" width="100%" alt="Screen recording of a git push updating the site. The old white page is showing, git push runs in the terminal, GitHub Actions builds and deploys the app in 1 minute 8 seconds, and a refresh shows the new blue page."><br><i>Once the app is up, a push to <code>main</code> is all it takes to update it.</i></p>
 
 **Bootstrap** is the part that stays for the life of the project. It holds the storage for Terraform's state and the identity GitHub uses to sign in to Azure. Both are needed for as long as the project exists, and they cost very little to keep.
