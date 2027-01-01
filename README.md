@@ -4,7 +4,7 @@
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
-<p align="center"><img src="assets/end-to-end.gif" width="100%" alt="Screen recording of the whole process. It opens on the finished site, then goes back to an Azure account with only the bootstrap layer. A Terraform command adds seven resources, the infra group appears with the server plan and web app inside, GitHub Actions builds and deploys the app, and the site is live."><br><i>The waiting is cut out. Building took about 3 minutes, and deploying took just under 3.</i></p>
+<p align="center"><img src="assets/end-to-end.gif" width="100%" alt="Screen recording of the whole process. It opens on the finished site, then goes back to an Azure account with only the bootstrap layer. A Terraform command adds seven resources, the infra group appears with the server plan and web app inside, GitHub Actions builds and deploys the app, and the site is live."></p>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/terraform.png" height="20" alt="Terraform">
